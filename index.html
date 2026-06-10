@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Neos Technologies | Full-Stack Tech Provider Zambia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --navy:    #002060;
+      --navy-dk: #001540;
+      --navy-md: #002878;
+      --grey:    #a0a0a0;
+      --grey-lt: #c8c8c8;
+      --orange:  #ff8000;
+      --orange-dk: #e06e00;
+      --white:   #ffffff;
+      --card-bg: rgba(255,255,255,0.04);
+      --card-border: rgba(255,255,255,0.07);
+      --card-shadow: 0 32px 56px -16px rgba(0,0,0,0.45);
+      --radius-xl: 28px;
+      --radius-pill: 50px;
+      --transition: 0.28s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background-color: var(--navy);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025; pointer-events: none; z-index: 0;
+    }
+
+    .glow-blob { position: absolute; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; }
+    .glow-blob-1 { width: 600px; height: 600px; background: rgba(255,128,0,0.07); top: -200px; right: -100px; }
+    .glow-blob-2 { width: 400px; height: 400px; background: rgba(0,40,120,0.4); bottom: -100px; left: -80px; }
+
+    h1, h2, h3, h4, h5, .logo-wordmark { font-family: 'Syne', sans-serif; }
+    h1 { font-size: clamp(2.2rem, 8vw, 4.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+    h2 { font-size: clamp(1.7rem, 6vw, 2.8rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+    h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+    p  { color: var(--grey-lt); font-size: 0.97rem; }
+    .muted { color: var(--grey); }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 1.25rem; }
+    .section { padding: 4.5rem 0; position: relative; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 1rem;
+    }
+    .section-label::before { content: ''; display: block; width: 24px; height: 2px; background: var(--orange); border-radius: 2px; }
+    .section-head { margin-bottom: 0.6rem; }
+    .section-sub { color: var(--grey); font-size: 1.05rem; max-width: 600px; }
+
+    .accent { color: var(--orange); }
+    .dot-accent { width: 7px; height: 7px; background: var(--orange); border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.9rem;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: var(--transition); border-radius: var(--radius-pill);
+      white-space: nowrap; -webkit-tap-highlight-color: transparent;
+    }
+    .btn-primary {
+      background: var(--orange); color: #0a0800;
+      padding: 0.85rem 2.2rem;
+      box-shadow: 0 8px 24px rgba(255,128,0,0.28), inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+    .btn-primary:hover, .btn-primary:active { background: #ff9520; transform: translateY(-2px); box-shadow: 0 14px 32px rgba(255,128,0,0.4); color: #0a0800; }
+    .btn-ghost { background: transparent; color: var(--white); padding: 0.8rem 2rem; border: 1.5px solid rgba(255,255,255,0.18); }
+    .btn-ghost:hover, .btn-ghost:active { border-color: var(--orange); color: var(--orange); background: rgba(255,128,0,0.06); transform: translateY(-2px); }
+    .btn-link-accent {
+      background: none; border: none; padding: 0;
+      color: var(--orange); font-family: 'Syne', sans-serif;
+      font-weight: 600; font-size: 0.88rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; transition: var(--transition);
+    }
+    .btn-link-accent:hover { color: #ffaa44; gap: 10px; }
+    .btn-link-accent::after { content: '→'; }
+
+    /* ─── GLASS CARDS ─── */
+    .glass {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-radius: var(--radius-xl); transition: var(--transition);
+    }
+    .glass:hover { transform: translateY(-5px); box-shadow: var(--card-shadow); border-color: rgba(255,128,0,0.22); background: rgba(255,255,255,0.055); }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(0,21,64,0.92);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.07); padding: 0;
+    }
+    .navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon { width: 40px; height: 40px; filter: drop-shadow(0 2px 8px rgba(255,128,0,0.35)); }
+    .logo-wordmark { font-size: 1.45rem; font-weight: 800; color: var(--white); letter-spacing: -0.02em; line-height: 1; }
+    .logo-wordmark span { color: var(--orange); }
+    .logo-tagline { font-size: 0.58rem; letter-spacing: 0.08em; color: var(--grey); text-transform: uppercase; }
+
+    .nav-links { display: flex; align-items: center; gap: 0.2rem; list-style: none; }
+    .nav-links a { font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 500; color: var(--grey-lt); text-decoration: none; padding: 0.5rem 0.9rem; border-radius: 8px; transition: var(--transition); }
+    .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+
+    /* Mobile hamburger */
+    .nav-toggle { display: none; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; color: var(--white); font-size: 1.4rem; padding: 0; width: 40px; height: 40px; border-radius: 10px; align-items: center; justify-content: center; transition: var(--transition); }
+    .nav-toggle:hover { background: rgba(255,128,0,0.12); border-color: rgba(255,128,0,0.3); }
+
+    /* Mobile drawer */
+    .mobile-drawer {
+      display: none; position: fixed;
+      top: 64px; left: 0; right: 0; bottom: 0;
+      background: rgba(0,16,50,0.98);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      z-index: 99; flex-direction: column;
+      padding: 2rem 1.5rem 3rem;
+      transform: translateX(100%); transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+      overflow-y: auto;
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+
+    .mobile-nav-links { list-style: none; margin-bottom: 2rem; }
+    .mobile-nav-links li { border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .mobile-nav-links a {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 0.25rem; font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--white);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .mobile-nav-links a:hover { color: var(--orange); }
+    .mobile-nav-links a i { font-size: 0.9rem; color: var(--orange); }
+
+    .mobile-ctas { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2.5rem; }
+    .mobile-ctas .btn { justify-content: center; padding: 1rem; font-size: 1rem; }
+
+    .mobile-contact-links { display: flex; flex-direction: column; gap: 0.5rem; }
+    .mobile-contact-links a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 0.65rem 0.75rem; border-radius: 12px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+      font-size: 0.88rem; color: var(--grey-lt); text-decoration: none; transition: var(--transition);
+    }
+    .mobile-contact-links a i { color: var(--orange); font-size: 1rem; width: 18px; text-align: center; }
+    .mobile-contact-links a:hover { background: rgba(255,128,0,0.08); border-color: rgba(255,128,0,0.2); color: var(--white); }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .mobile-drawer { display: flex; }
+    }
+
+    /* ─── TOP CONTACT STRIP (desktop only) ─── */
+    .top-strip { background: rgba(0,15,48,0.95); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0.45rem 0; }
+    @media (max-width: 600px) { .top-strip { display: none; } }
+
+    /* ─── HERO ─── */
+    .hero { padding: 3.5rem 0 4rem; position: relative; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4rem; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,128,0,0.08); border: 1px solid rgba(255,128,0,0.2);
+      border-radius: 50px; padding: 0.4rem 1rem 0.4rem 0.7rem;
+      font-size: 0.78rem; font-weight: 500; color: var(--orange); margin-bottom: 1.2rem;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.8rem; }
+    .hero-trust { display: flex; align-items: center; gap: 10px; margin-top: 1.8rem; font-size: 0.82rem; color: var(--grey); }
+    .hero-orb { width: 300px; height: 300px; flex-shrink: 0; position: relative; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .hero-orb { animation: float 6s ease-in-out infinite; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-orb { display: none; } }
+
+    /* Mobile hero improvements */
+    @media (max-width: 600px) {
+      .hero { padding: 2.5rem 0 3rem; }
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn { justify-content: center; width: 100%; padding: 1rem; font-size: 1rem; }
+      .hero-badge { font-size: 0.74rem; }
+    }
+
+    /* ─── MOBILE QUICK ACTIONS ─── (NEW) */
+    .mobile-quick-actions {
+      display: none;
+      padding: 1rem 1.25rem;
+      gap: 0.65rem;
+    }
+    .mobile-quick-actions a {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 5px; padding: 0.9rem 0.5rem;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; text-decoration: none; color: var(--grey-lt);
+      font-size: 0.7rem; font-weight: 600; font-family: 'Syne', sans-serif;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      transition: var(--transition);
+    }
+    .mobile-quick-actions a i { font-size: 1.25rem; color: var(--orange); }
+    .mobile-quick-actions a:hover, .mobile-quick-actions a:active { background: rgba(255,128,0,0.1); border-color: rgba(255,128,0,0.25); color: var(--white); }
+    @media (max-width: 600px) { .mobile-quick-actions { display: flex; } }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); }
+    .stat-item { padding: 1.8rem 1rem; text-align: center; border-right: 1px solid var(--card-border); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--white); line-height: 1; letter-spacing: -0.04em; }
+    .stat-num span { color: var(--orange); }
+    .stat-label { font-size: 0.78rem; color: var(--grey); margin-top: 0.3rem; }
+    @media (max-width: 640px) {
+      .stats-bar { grid-template-columns: repeat(2,1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(3) { border-right: 1px solid var(--card-border); border-top: 1px solid var(--card-border); }
+      .stat-item:nth-child(4) { border-top: 1px solid var(--card-border); }
+      .stat-num { font-size: 1.9rem; }
+    }
+
+    /* ─── SERVICES ─── */
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; }
+    .service-card { padding: 2rem 1.6rem; display: flex; flex-direction: column; }
+    .service-icon { width: 50px; height: 50px; border-radius: 14px; background: rgba(255,128,0,0.1); border: 1px solid rgba(255,128,0,0.18); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--orange); margin-bottom: 1.2rem; flex-shrink: 0; }
+    .service-card h3 { margin-bottom: 0.5rem; }
+    .service-card p { flex: 1; margin-bottom: 1.2rem; font-size: 0.9rem; }
+    @media (max-width: 900px) { .services-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 540px) { .services-grid { grid-template-columns: 1fr; gap: 0.9rem; } .service-card { padding: 1.5rem 1.3rem; } }
+
+    /* ─── PILOT STORIES ─── */
+    .pilots-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.2rem; }
+    .pilot-card { padding: 1.8rem 1.6rem; }
+    .pilot-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); background: rgba(255,128,0,0.08); border: 1px solid rgba(255,128,0,0.15); border-radius: 50px; padding: 0.3rem 0.8rem; margin-bottom: 0.9rem; }
+    .pilot-card h3 { font-size: 1.05rem; margin-bottom: 0.65rem; }
+    .pilot-card p { font-size: 0.9rem; margin-bottom: 1rem; }
+    .pilot-source { font-size: 0.8rem; color: var(--grey); display: flex; align-items: center; gap: 6px; margin-bottom: 1rem; }
+    @media (max-width: 640px) { .pilots-grid { grid-template-columns: 1fr; gap: 0.9rem; } .pilot-card { padding: 1.5rem 1.3rem; } }
+
+    /* ─── PROJECTS ─── */
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    @media (max-width: 640px) { .projects-grid { grid-template-columns: 1fr; gap: 0.9rem; } }
+
+    .project-card { border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--card-border); background: var(--card-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: var(--transition); display: flex; flex-direction: column; position: relative; }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 36px 60px -16px rgba(0,0,0,0.5); border-color: rgba(255,128,0,0.28); }
+
+    .project-preview { position: relative; height: 190px; overflow: hidden; background: #000f2e; border-bottom: 1px solid var(--card-border); }
+    .project-preview::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 60%, rgba(0,21,64,0.9) 100%); pointer-events: none; z-index: 1; }
+    .project-preview iframe { width: 200%; height: 200%; transform: scale(0.5); transform-origin: top left; border: none; pointer-events: none; }
+    .project-browser-bar { display: flex; align-items: center; gap: 6px; padding: 7px 11px; background: rgba(0,10,30,0.8); border-bottom: 1px solid rgba(255,255,255,0.06); position: relative; z-index: 2; }
+    .browser-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .browser-dot-r { background: #ff5f57; } .browser-dot-y { background: #febc2e; } .browser-dot-g { background: #28c840; }
+    .browser-url { flex: 1; background: rgba(255,255,255,0.06); border-radius: 6px; padding: 3px 9px; font-size: 0.68rem; color: var(--grey); font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .project-body { padding: 1.3rem 1.4rem 1.4rem; flex: 1; display: flex; flex-direction: column; gap: 0.4rem; }
+    .project-industry { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); background: rgba(255,128,0,0.08); border: 1px solid rgba(255,128,0,0.15); border-radius: 50px; padding: 0.22rem 0.7rem; width: fit-content; }
+    .project-body h3 { font-size: 1.05rem; margin-top: 0.2rem; }
+    .project-body p { font-size: 0.85rem; color: var(--grey); line-height: 1.6; flex: 1; }
+    .project-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid rgba(255,255,255,0.06); flex-wrap: wrap; }
+    .project-tech-stack { display: flex; gap: 5px; flex-wrap: wrap; }
+    .tech-tag { font-size: 0.65rem; font-weight: 600; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 2px 7px; color: var(--grey-lt); }
+    .project-link { display: inline-flex; align-items: center; gap: 5px; font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.78rem; color: var(--orange); text-decoration: none; border: 1px solid rgba(255,128,0,0.25); border-radius: 50px; padding: 0.38rem 0.9rem; transition: var(--transition); white-space: nowrap; }
+    .project-link:hover { background: rgba(255,128,0,0.1); border-color: var(--orange); }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; }
+    .testimonial-card { padding: 1.8rem 1.6rem; }
+    .quote-icon { font-size: 2rem; color: var(--orange); opacity: 0.55; margin-bottom: 1rem; line-height: 1; }
+    .testimonial-text { font-size: 0.93rem; color: var(--grey-lt); font-style: italic; margin-bottom: 1.3rem; line-height: 1.65; }
+    .client-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem; }
+    .client-role { font-size: 0.78rem; color: var(--grey); margin-top: 2px; }
+    @media (max-width: 860px) { .testimonials-grid { grid-template-columns: 1fr; } }
+    @media (min-width: 560px) and (max-width: 860px) { .testimonials-grid { grid-template-columns: repeat(2,1fr); } }
+
+    /* ─── SDG ─── */
+    .sdg-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 2.5rem; justify-content: center; }
+    .sdg-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; padding: 0.45rem 1rem; font-size: 0.78rem; color: var(--grey-lt); }
+    .sdg-badge i { color: var(--orange); }
+
+    /* ─── CTA BAND ─── */
+    .cta-band {
+      background: linear-gradient(135deg, rgba(255,128,0,0.07) 0%, rgba(0,40,120,0.3) 100%);
+      border: 1px solid rgba(255,128,0,0.15); border-radius: 28px;
+      padding: 3rem 2rem; text-align: center; position: relative; overflow: hidden;
+      margin: 1.5rem 0 3rem;
+    }
+    .cta-band::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(255,128,0,0.12) 0%, transparent 70%); pointer-events: none; }
+    .cta-band h2 { margin-bottom: 0.6rem; font-size: clamp(1.5rem, 5vw, 2.2rem); }
+    .cta-band p { max-width: 520px; margin: 0 auto 1.8rem; }
+    .cta-band .btn-primary { font-size: 1rem; padding: 1rem 2.4rem; }
+    .cta-fine { font-size: 0.78rem; color: var(--grey); margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+    @media (max-width: 500px) {
+      .cta-band { padding: 2.5rem 1.5rem; border-radius: 20px; }
+      .cta-band .btn-primary { width: 100%; justify-content: center; }
+    }
+
+    /* ─── FOOTER ─── */
+    footer { background: rgba(0,15,48,0.9); backdrop-filter: blur(8px); border-top: 1px solid rgba(255,255,255,0.07); padding: 3.5rem 0 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+    .footer-about p { font-size: 0.88rem; color: var(--grey); margin-top: 1rem; line-height: 1.7; }
+    .footer-col h6 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey-lt); margin-bottom: 1.1rem; }
+    .footer-links { list-style: none; }
+    .footer-links li + li { margin-top: 0.55rem; }
+    .footer-links a, .footer-links button { font-size: 0.88rem; color: var(--grey); text-decoration: none; background: none; border: none; cursor: pointer; padding: 0; font-family: inherit; transition: var(--transition); display: flex; align-items: center; gap: 6px; }
+    .footer-links a:hover, .footer-links button:hover { color: var(--orange); }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.86rem; color: var(--grey); margin-bottom: 0.75rem; }
+    .footer-contact-item i { color: var(--orange); margin-top: 2px; flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+    .footer-copy { font-size: 0.78rem; color: var(--grey); }
+    .footer-sdg { font-size: 0.73rem; color: var(--grey); }
+
+    /* Mobile footer */
+    @media (max-width: 760px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    /* Mobile sticky CTA bar */
+    .mobile-sticky-cta {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+      background: rgba(0,16,50,0.97);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+      gap: 0.65rem;
+    }
+    .mobile-sticky-cta a, .mobile-sticky-cta button {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 0.85rem 0.5rem; border-radius: 14px;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem;
+      text-decoration: none; border: none; cursor: pointer; transition: var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sticky-call { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: var(--white); }
+    .sticky-call:hover, .sticky-call:active { background: rgba(255,255,255,0.1); }
+    .sticky-consult { background: var(--orange); color: #0a0800; box-shadow: 0 6px 20px rgba(255,128,0,0.35); }
+    .sticky-consult:hover, .sticky-consult:active { background: #ff9520; }
+    @media (max-width: 600px) { .mobile-sticky-cta { display: flex; } body { padding-bottom: 80px; } }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,10,30,0.85); backdrop-filter: blur(8px);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 0; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: #001a40; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 32px 32px 0 0; padding: 2.5rem 1.75rem;
+      width: 100%; max-width: 560px;
+      position: relative; transform: translateY(40px);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: 0 -20px 60px rgba(0,0,0,0.5);
+      max-height: 92vh; overflow-y: auto;
+    }
+    .modal-overlay.open .modal-box { transform: translateY(0); }
+
+    /* Modal handle bar */
+    .modal-box::before { content: ''; display: block; width: 40px; height: 4px; background: rgba(255,255,255,0.15); border-radius: 2px; margin: -1rem auto 1.5rem; }
+
+    /* Desktop: center the modal */
+    @media (min-width: 600px) {
+      .modal-overlay { align-items: center; padding: 1.5rem; }
+      .modal-box { border-radius: 32px; max-height: 90vh; }
+      .modal-box::before { display: none; }
+    }
+
+    .modal-close { position: absolute; top: 1.2rem; right: 1.2rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: var(--grey-lt); cursor: pointer; font-size: 1.1rem; transition: var(--transition); }
+    .modal-close:hover { background: rgba(255,128,0,0.15); color: var(--orange); border-color: var(--orange); }
+    .modal-head { margin-bottom: 1.6rem; }
+    .modal-head h3 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+    .modal-head p { font-size: 0.88rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-label { font-size: 0.82rem; font-weight: 600; color: var(--grey-lt); margin-bottom: 0.4rem; display: block; font-family: 'Syne', sans-serif; }
+    .form-input, .form-select { width: 100%; padding: 0.8rem 1rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 1rem; outline: none; transition: var(--transition); appearance: none; }
+    .form-input::placeholder { color: var(--grey); }
+    .form-input:focus, .form-select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,128,0,0.15); background: rgba(255,255,255,0.08); }
+    .form-select option { background: #001a40; color: var(--white); }
+    .modal-submit { width: 100%; margin-top: 0.5rem; justify-content: center; font-size: 1rem; padding: 1rem; }
+    .modal-assurance { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--grey); margin-top: 1rem; }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up:nth-child(2) { transition-delay: 0.1s; }
+    .fade-up:nth-child(3) { transition-delay: 0.2s; }
+    .fade-up:nth-child(4) { transition-delay: 0.3s; }
+    .fade-up:nth-child(5) { transition-delay: 0.4s; }
+    .fade-up:nth-child(6) { transition-delay: 0.5s; }
+    .hero .fade-up { animation: heroFade 0.8s ease forwards; }
+    .hero .fade-up:nth-child(1) { animation-delay: 0.1s; }
+    .hero .fade-up:nth-child(2) { animation-delay: 0.25s; }
+    .hero .fade-up:nth-child(3) { animation-delay: 0.4s; }
+    .hero .fade-up:nth-child(4) { animation-delay: 0.55s; }
+    @keyframes heroFade { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .divider { height: 1px; background: linear-gradient(to right, transparent, rgba(255,255,255,0.08), transparent); }
+
+    /* Section spacing on mobile */
+    @media (max-width: 600px) { .section { padding: 3rem 0; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="#" class="logo">
+        <img src="logo.JPEG" alt="Neos Technologies Logo" class="logo-icon" style="border-radius:10px; object-fit:contain;">
+        <div>
+          <div class="logo-wordmark">NEOS<span> </span>TECH</div>
+          <div class="logo-tagline">New Technology Every Day</div>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Solutions</a></li>
+        <li><a href="#projects">Portfolio</a></li>
+        <li><a href="#pilot">Case Studies</a></li>
+        <li><a href="#testimonials">Trust</a></li>
+        <li><button class="btn btn-primary" style="padding:0.6rem 1.4rem; font-size:0.85rem;" onclick="openModal()"><i class="bi bi-calendar-check"></i> Free Consult</button></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><i class="bi bi-list"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE SLIDE-IN DRAWER -->
+<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <ul class="mobile-nav-links">
+    <li><a href="#services" onclick="closeDrawer()">Solutions <i class="bi bi-arrow-right"></i></a></li>
+    <li><a href="#projects" onclick="closeDrawer()">Portfolio <i class="bi bi-arrow-right"></i></a></li>
+    <li><a href="#pilot" onclick="closeDrawer()">Case Studies <i class="bi bi-arrow-right"></i></a></li>
+    <li><a href="#testimonials" onclick="closeDrawer()">Testimonials <i class="bi bi-arrow-right"></i></a></li>
+  </ul>
+  <div class="mobile-ctas">
+    <button class="btn btn-primary" onclick="closeDrawer(); openModal();"><i class="bi bi-calendar-check"></i> Book Free Consultation</button>
+    <button class="btn btn-ghost" onclick="closeDrawer(); openModal();"><i class="bi bi-graph-up-arrow"></i> Grow Your Business</button>
+  </div>
+  <div style="font-size:0.7rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--grey); margin-bottom:0.75rem;">Contact us</div>
+  <div class="mobile-contact-links">
+    <a href="tel:+260979223859"><i class="bi bi-telephone-fill"></i> +260 979 223 859</a>
+    <a href="tel:+260974123013"><i class="bi bi-telephone-fill"></i> +260 974 123 013</a>
+    <a href="tel:+260760191909"><i class="bi bi-telephone-fill"></i> +260 760 191 909</a>
+    <a href="mailto:hello@neos.tech.zm"><i class="bi bi-envelope-fill"></i> hello@neos.tech.zm</a>
+    <a href="https://wa.me/260979223859" target="_blank" rel="noopener"><i class="bi bi-whatsapp" style="color:#25D366;"></i> WhatsApp Us</a>
+  </div>
+</div>
+
+<!-- TOP CONTACT STRIP (desktop only) -->
+<div class="top-strip">
+  <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:1.2rem;">
+    <a href="tel:+260979223859" style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--grey-lt); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='#ff8000'" onmouseout="this.style.color=''"><i class="bi bi-telephone-fill" style="color:#ff8000; font-size:0.75rem;"></i> +260 979 223 859</a>
+    <a href="tel:+260974123013" style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--grey-lt); text-decoration:none;" onmouseover="this.style.color='#ff8000'" onmouseout="this.style.color=''"><i class="bi bi-telephone-fill" style="color:#ff8000; font-size:0.75rem;"></i> +260 974 123 013</a>
+    <a href="tel:+260760191909" style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--grey-lt); text-decoration:none;" onmouseover="this.style.color='#ff8000'" onmouseout="this.style.color=''"><i class="bi bi-telephone-fill" style="color:#ff8000; font-size:0.75rem;"></i> +260 760 191 909</a>
+    <a href="mailto:hello@neos.tech.zm" style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--grey-lt); text-decoration:none;" onmouseover="this.style.color='#ff8000'" onmouseout="this.style.color=''"><i class="bi bi-envelope-fill" style="color:#ff8000; font-size:0.75rem;"></i> hello@neos.tech.zm</a>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOATING BUTTON (hidden on very small screens — we have sticky bar) -->
+<a href="https://wa.me/260979223859" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+   style="position:fixed; bottom:1.8rem; right:1.8rem; z-index:200;
+          width:54px; height:54px; border-radius:50%;
+          background:#25D366; color:white;
+          display:flex; align-items:center; justify-content:center;
+          font-size:1.6rem; text-decoration:none;
+          box-shadow:0 8px 28px rgba(37,211,102,0.45);
+          transition:transform 0.25s ease;"
+   id="waBtn"
+   onmouseover="this.style.transform='scale(1.1)'"
+   onmouseout="this.style.transform='scale(1)'">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge fade-up" style="opacity:0;"><span class="dot-accent"></span> Zambia's Full-Stack Innovation Partner</div>
+          <h1 class="fade-up" style="opacity:0;">Bringing You <span class="accent">New Technology</span> Every Day</h1>
+          <p class="fade-up" style="opacity:0; font-size:1.05rem; margin-top:1rem; max-width:560px;">Empowering SMEs, government institutions, startups & NGOs with affordable, locally-tailored digital transformation. Software · AI · Cloud · Consultancy · Training.</p>
+          <div class="hero-ctas fade-up" style="opacity:0;">
+            <button class="btn btn-primary" onclick="openModal()"><i class="bi bi-chat-dots"></i> Book Free Consultation</button>
+            <button class="btn btn-ghost" onclick="openModal()"><i class="bi bi-graph-up-arrow"></i> Grow Your Business</button>
+          </div>
+          <div class="hero-trust fade-up" style="opacity:0;">
+            <span class="dot-accent"></span>
+            Trusted by leading Zambian enterprises &amp; public sector
+          </div>
+        </div>
+        <div class="hero-orb" aria-hidden="true" style="display:flex; align-items:center; justify-content:center;">
+          <img src="logo.JPEG" alt="" style="width:260px; height:260px; object-fit:contain; border-radius:32px; filter:drop-shadow(0 0 40px rgba(255,128,0,0.35));">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE QUICK ACTIONS -->
+  <div class="mobile-quick-actions" style="background:rgba(0,10,32,0.5); border-top:1px solid rgba(255,255,255,0.06); border-bottom:1px solid rgba(255,255,255,0.06);">
+    <a href="tel:+260979223859"><i class="bi bi-telephone-fill"></i>Call</a>
+    <a href="https://wa.me/260979223859" target="_blank"><i class="bi bi-whatsapp" style="color:#25D366;"></i>WhatsApp</a>
+    <a href="mailto:hello@neos.tech.zm"><i class="bi bi-envelope-fill"></i>Email</a>
+    <a href="#services" onclick="document.querySelector('#services').scrollIntoView({behavior:'smooth'}); return false;"><i class="bi bi-grid-fill"></i>Services</a>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="divider"></div>
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">67<span>%</span></div>
+      <div class="stat-label">Faster resolution</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">200<span>+</span></div>
+      <div class="stat-label">Farmers empowered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">150<span>+</span></div>
+      <div class="stat-label">Devs trained</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">41<span>%</span></div>
+      <div class="stat-label">Numeracy uplift</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <div class="container">
+      <div style="margin-bottom:2.5rem;">
+        <div class="section-label">What We Build</div>
+        <h2 class="section-head">End-to-end <span class="accent">digital ecosystem</span></h2>
+        <p class="section-sub">From consultancy to deployment & capacity building — we drive measurable growth</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card glass fade-up">
+          <div class="service-icon"><i class="bi bi-braces"></i></div>
+          <h3>Software Development</h3>
+          <p>Custom ERP, CRM, mobile apps, SaaS platforms built with Python, React, Flutter — tailored for SME & government workflows.</p>
+          <button class="btn-link-accent" onclick="openModal()">Explore</button>
+        </div>
+        <div class="service-card glass fade-up">
+          <div class="service-icon"><i class="bi bi-cpu"></i></div>
+          <h3>AI &amp; Emerging Tech</h3>
+          <p>AI assistants, machine learning, automation for education, agritech, and business intelligence. Affordable & locally relevant.</p>
+          <button class="btn-link-accent" onclick="openModal()">Let's grow</button>
+        </div>
+        <div class="service-card glass fade-up">
+          <div class="service-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+          <h3>Cloud &amp; DevOps</h3>
+          <p>Cloud migration (AWS/Azure/GCP), CI/CD pipelines, hybrid infrastructure — secure and scalable for any size organisation.</p>
+          <button class="btn-link-accent" onclick="openModal()">Book consult</button>
+        </div>
+        <div class="service-card glass fade-up">
+          <div class="service-icon"><i class="bi bi-person-check"></i></div>
+          <h3>IT Consultancy</h3>
+          <p>Digital transformation strategy, cybersecurity advisory, data analytics — aligning with SDGs & local business goals.</p>
+          <button class="btn-link-accent" onclick="openModal()">Free roadmap</button>
+        </div>
+        <div class="service-card glass fade-up">
+          <div class="service-icon"><i class="bi bi-headset"></i></div>
+          <h3>Managed IT Support</h3>
+          <p>24/7 system maintenance, network monitoring, proactive helpdesk — enterprise-grade support for your operations.</p>
+          <button class="btn-link-accent" onclick="openModal()">Get support</button>
+        </div>
+        <div class="service-card glass fade-up">
+          <div class="service-icon"><i class="bi bi-mortarboard"></i></div>
+          <h3>Training &amp; Bootcamps</h3>
+          <p>Coding, AI, digital skills for workforce & youth — corporate training and capacity building that sticks.</p>
+          <button class="btn-link-accent" onclick="openModal()">Enroll team</button>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:2rem;">
+        <button class="btn btn-ghost" onclick="openModal()"><i class="bi bi-rocket-takeoff"></i> Discuss your project</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div style="margin-bottom:2.5rem; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.2rem;">
+        <div>
+          <div class="section-label">Our Work</div>
+          <h2 class="section-head">Projects we've <span class="accent">delivered</span></h2>
+          <p class="section-sub">Live, production-grade digital products built for Zambian businesses</p>
+        </div>
+        <a href="#" onclick="openModal(); return false;" class="btn btn-ghost" style="white-space:nowrap;"><i class="bi bi-briefcase"></i> Start your project</a>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card fade-up">
+          <div class="project-browser-bar">
+            <div class="browser-dot browser-dot-r"></div><div class="browser-dot browser-dot-y"></div><div class="browser-dot browser-dot-g"></div>
+            <div class="browser-url">lux-zambia.vercel.app</div>
+          </div>
+          <div class="project-preview">
+            <iframe src="https://lux-zambia.vercel.app/" loading="lazy" title="Lux Zambia" sandbox="allow-scripts allow-same-origin"></iframe>
+          </div>
+          <div class="project-body">
+            <div class="project-industry"><i class="bi bi-gem"></i> Luxury &amp; Lifestyle</div>
+            <h3>Lux Zambia</h3>
+            <p>A premium lifestyle and luxury brand platform for the Zambian market.</p>
+            <div class="project-footer">
+              <div class="project-tech-stack"><span class="tech-tag">React</span><span class="tech-tag">Vercel</span><span class="tech-tag">UI/UX</span></div>
+              <a href="https://lux-zambia.vercel.app/" target="_blank" rel="noopener" class="project-link"><i class="bi bi-box-arrow-up-right"></i> View Live</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card fade-up">
+          <div class="project-browser-bar">
+            <div class="browser-dot browser-dot-r"></div><div class="browser-dot browser-dot-y"></div><div class="browser-dot browser-dot-g"></div>
+            <div class="browser-url">dikao-furniture.vercel.app</div>
+          </div>
+          <div class="project-preview">
+            <iframe src="https://dikao-furniture.vercel.app/" loading="lazy" title="Dikao Furniture" sandbox="allow-scripts allow-same-origin"></iframe>
+          </div>
+          <div class="project-body">
+            <div class="project-industry"><i class="bi bi-house-heart"></i> Furniture &amp; Interior</div>
+            <h3>Dikao Furniture</h3>
+            <p>Modern e-commerce showcase for a leading Zambian furniture brand.</p>
+            <div class="project-footer">
+              <div class="project-tech-stack"><span class="tech-tag">Next.js</span><span class="tech-tag">E-Commerce</span></div>
+              <a href="https://dikao-furniture.vercel.app/" target="_blank" rel="noopener" class="project-link"><i class="bi bi-box-arrow-up-right"></i> View Live</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card fade-up">
+          <div class="project-browser-bar">
+            <div class="browser-dot browser-dot-r"></div><div class="browser-dot browser-dot-y"></div><div class="browser-dot browser-dot-g"></div>
+            <div class="browser-url">glow-tech-construction…vercel.app</div>
+          </div>
+          <div class="project-preview">
+            <iframe src="https://glow-tech-construction-and-maintena.vercel.app/" loading="lazy" title="Glow Tech Construction" sandbox="allow-scripts allow-same-origin"></iframe>
+          </div>
+          <div class="project-body">
+            <div class="project-industry"><i class="bi bi-building-gear"></i> Construction</div>
+            <h3>Glow Tech Construction</h3>
+            <p>Corporate web presence for a Zambian construction and maintenance company.</p>
+            <div class="project-footer">
+              <div class="project-tech-stack"><span class="tech-tag">HTML/CSS</span><span class="tech-tag">Corporate</span></div>
+              <a href="https://glow-tech-construction-and-maintena.vercel.app/" target="_blank" rel="noopener" class="project-link"><i class="bi bi-box-arrow-up-right"></i> View Live</a>
+            </div>
+          </div>
+        </div>
+        <div class="project-card fade-up">
+          <div class="project-browser-bar">
+            <div class="browser-dot browser-dot-r"></div><div class="browser-dot browser-dot-y"></div><div class="browser-dot browser-dot-g"></div>
+            <div class="browser-url">dreamscape-events-ruddy.vercel.app</div>
+          </div>
+          <div class="project-preview">
+            <iframe src="https://dreamscape-events-ruddy.vercel.app/" loading="lazy" title="Dreamscape Events" sandbox="allow-scripts allow-same-origin"></iframe>
+          </div>
+          <div class="project-body">
+            <div class="project-industry"><i class="bi bi-stars"></i> Events &amp; Entertainment</div>
+            <h3>Dreamscape Events</h3>
+            <p>Immersive events platform covering bookings, galleries, and service packages.</p>
+            <div class="project-footer">
+              <div class="project-tech-stack"><span class="tech-tag">React</span><span class="tech-tag">Events</span></div>
+              <a href="https://dreamscape-events-ruddy.vercel.app/" target="_blank" rel="noopener" class="project-link"><i class="bi bi-box-arrow-up-right"></i> View Live</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:2rem;">
+        <button class="btn btn-ghost" onclick="openModal()"><i class="bi bi-plus-circle"></i> Want us to build your next project?</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PILOT STORIES -->
+  <section id="pilot" class="section">
+    <div class="container">
+      <div style="margin-bottom:2.5rem;">
+        <div class="section-label">Impact in Action</div>
+        <h2 class="section-head">Real-world <span class="accent">pilot stories</span></h2>
+        <p class="section-sub">Measurable results across government, education, agriculture & skills</p>
+      </div>
+      <div class="pilots-grid">
+        <div class="pilot-card glass fade-up">
+          <div class="pilot-tag"><i class="bi bi-buildings"></i> Government</div>
+          <h3>Lusaka Smart City Pilot</h3>
+          <p>AI-powered citizen request system reduced resolution time by 67%. Integrated with local infrastructure, improving transparency and trust.</p>
+          <div class="pilot-source"><i class="bi bi-quote"></i> Head of e-Government, Lusaka</div>
+          <button class="btn-link-accent" onclick="openModal()">Scale your institution</button>
+        </div>
+        <div class="pilot-card glass fade-up">
+          <div class="pilot-tag"><i class="bi bi-book"></i> SDG 4 · Education</div>
+          <h3>AI Learning Platform for Rural Schools</h3>
+          <p>Offline-first AI tutor — 41% numeracy improvement across 10 pilot schools, built with local languages.</p>
+          <div class="pilot-source"><i class="bi bi-quote"></i> Director, EdTech Zambia</div>
+          <button class="btn-link-accent" onclick="openModal()">Transform education</button>
+        </div>
+        <div class="pilot-card glass fade-up">
+          <div class="pilot-tag"><i class="bi bi-tree"></i> SME Growth</div>
+          <h3>AgriTrack: Farm Analytics</h3>
+          <p>Custom ERP + AI advisory for 200+ smallholder farmers — 32% yield increase, streamlined supply chain.</p>
+          <div class="pilot-source"><i class="bi bi-quote"></i> Founder, AgriLink Startup</div>
+          <button class="btn-link-accent" onclick="openModal()">Grow your SME</button>
+        </div>
+        <div class="pilot-card glass fade-up">
+          <div class="pilot-tag"><i class="bi bi-people"></i> Digital Skills</div>
+          <h3>Youth Coding Bootcamp</h3>
+          <p>150+ young developers trained in partnership with UN Zambia — 70% placement rate in local tech jobs.</p>
+          <div class="pilot-source"><i class="bi bi-quote"></i> Program Lead, UNDP Zambia</div>
+          <button class="btn-link-accent" onclick="openModal()">Book training</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <div style="margin-bottom:2.5rem; text-align:center;">
+        <div class="section-label" style="justify-content:center;">Trusted By</div>
+        <h2 class="section-head">What <span class="accent">Zambian leaders</span> say</h2>
+        <p class="section-sub" style="margin:0 auto;">Locally tailored solutions, enterprise-grade results</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card glass fade-up">
+          <div class="quote-icon"><i class="bi bi-quote"></i></div>
+          <p class="testimonial-text">"Neos provided enterprise-grade AI at SME cost. Their deep understanding of our infrastructure constraints made all the difference."</p>
+          <div class="client-name">Chanda Mwila</div>
+          <div class="client-role">CEO, Mwila Digital Solutions</div>
+        </div>
+        <div class="testimonial-card glass fade-up">
+          <div class="quote-icon"><i class="bi bi-quote"></i></div>
+          <p class="testimonial-text">"The Ministry adopted Neos' IT consultancy framework for secure e-governance portals. Reliable, agile and fully aligned with SDG 9."</p>
+          <div class="client-name">Dr. Nawa Simwanza</div>
+          <div class="client-role">Permanent Secretary (ICT)</div>
+        </div>
+        <div class="testimonial-card glass fade-up">
+          <div class="quote-icon"><i class="bi bi-quote"></i></div>
+          <p class="testimonial-text">"Their training bootcamp transformed our IT team's capabilities. Now we build internal tools confidently. Highly recommended!"</p>
+          <div class="client-name">Precious Banda</div>
+          <div class="client-role">CTO, Kreative Startup Hub</div>
+        </div>
+      </div>
+      <div class="sdg-row">
+        <div class="sdg-badge"><i class="bi bi-tree-fill"></i> SDG 4 · Quality Education</div>
+        <div class="sdg-badge"><i class="bi bi-briefcase-fill"></i> SDG 8 · Decent Work</div>
+        <div class="sdg-badge"><i class="bi bi-gear-wide-connected"></i> SDG 9 · Innovation</div>
+        <div class="sdg-badge"><i class="bi bi-cloud-sun-fill"></i> SDG 13 · Climate Action</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="container">
+    <div class="cta-band">
+      <div class="section-label" style="justify-content:center; margin-bottom:0.8rem;"><span class="dot-accent"></span> Limited Strategy Slots</div>
+      <h2>Ready to accelerate your <span class="accent">digital journey?</span></h2>
+      <p>Get a custom transformation roadmap from our tech experts — completely free.</p>
+      <button class="btn btn-primary" onclick="openModal()"><i class="bi bi-calendar-check"></i> Book a Free Consultation</button>
+      <p class="cta-fine"><i class="bi bi-shield-check"></i> No obligation · Tailored for SMEs, government &amp; startups</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#" class="logo" style="margin-bottom:0.2rem; display:inline-flex;">
+          <img src="logo.JPEG" alt="Neos Technologies" style="width:40px; height:40px; object-fit:contain; border-radius:8px;">
+          <div style="margin-left:10px;">
+            <div class="logo-wordmark" style="font-size:1.2rem;">NEOS<span>.</span>TECH</div>
+          </div>
+        </a>
+        <p>Full-stack tech provider & consultancy based in Lusaka, Zambia. Empowering businesses, government, and startups with affordable, future-ready solutions.</p>
+      </div>
+      <div class="footer-col">
+        <h6>Navigate</h6>
+        <ul class="footer-links">
+          <li><button onclick="openModal()"><i class="bi bi-arrow-right"></i> Free Consultation</button></li>
+          <li><a href="#services"><i class="bi bi-arrow-right"></i> Solutions</a></li>
+          <li><a href="#projects"><i class="bi bi-arrow-right"></i> Portfolio</a></li>
+          <li><a href="#pilot"><i class="bi bi-arrow-right"></i> Case Studies</a></li>
+          <li><a href="#testimonials"><i class="bi bi-arrow-right"></i> Testimonials</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h6>Connect</h6>
+        <div class="footer-contact-item"><i class="bi bi-envelope-fill"></i><span>hello@neos.tech.zm</span></div>
+        <div class="footer-contact-item"><i class="bi bi-geo-alt-fill"></i><span>Lusaka Innovation Hub, Zambia</span></div>
+        <a href="tel:+260979223859" class="footer-contact-item" style="text-decoration:none; color:inherit;"><i class="bi bi-telephone-fill"></i><span>+260 979 223 859</span></a>
+        <a href="tel:+260974123013" class="footer-contact-item" style="text-decoration:none; color:inherit;"><i class="bi bi-telephone-fill"></i><span>+260 974 123 013</span></a>
+        <a href="tel:+260760191909" class="footer-contact-item" style="text-decoration:none; color:inherit;"><i class="bi bi-telephone-fill"></i><span>+260 760 191 909</span></a>
+        <div style="margin-top:1rem;">
+          <span style="font-size:0.73rem; background:rgba(255,128,0,0.08); border:1px solid rgba(255,128,0,0.15); border-radius:50px; padding:0.3rem 0.8rem; color:var(--orange);">#DigitalTransformation</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Neos Technologies — Bringing you new technology every day.</div>
+      <div class="footer-sdg">Aligned with UN SDGs 4 · 8 · 9 · 13</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE STICKY CTA BAR -->
+<div class="mobile-sticky-cta" id="stickyCta">
+  <a href="tel:+260979223859" class="sticky-call"><i class="bi bi-telephone-fill"></i> Call Us</a>
+  <button class="sticky-consult" onclick="openModal()"><i class="bi bi-calendar-check"></i> Free Consult</button>
+</div>
+
+<!-- MODAL (bottom sheet on mobile, centered on desktop) -->
+<div class="modal-overlay" id="consultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close"><i class="bi bi-x"></i></button>
+    <div class="modal-head">
+      <div class="section-label"><i class="bi bi-cursor-fill"></i> Let's Talk</div>
+      <h3 id="modalTitle">Book a Free Consultation</h3>
+      <p>Share your goals — our experts will tailor a digital roadmap for your organisation.</p>
+    </div>
+    <div id="modalFormWrap">
+      <div class="form-group">
+        <label class="form-label" for="leadName">Full name *</label>
+        <input type="text" class="form-input" id="leadName" placeholder="Your name" required autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="leadEmail">Email *</label>
+        <input type="email" class="form-input" id="leadEmail" placeholder="you@example.com" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="leadOrg">Organisation</label>
+        <input type="text" class="form-input" id="leadOrg" placeholder="e.g. Lusaka City Council, AgriTech Startup" autocomplete="organization">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="leadService">Area of interest</label>
+        <select class="form-select form-input" id="leadService">
+          <option value="">Select a service…</option>
+          <option>Software Development</option>
+          <option>AI &amp; Emerging Tech</option>
+          <option>IT Consultancy</option>
+          <option>Cloud &amp; DevOps</option>
+          <option>Training &amp; Bootcamps</option>
+          <option>Managed IT Support</option>
+        </select>
+      </div>
+      <button class="btn btn-primary modal-submit" onclick="submitForm()"><i class="bi bi-send"></i> Request Free Consultation</button>
+      <div class="modal-assurance"><i class="bi bi-shield-lock-fill" style="color:var(--orange);"></i> We respond within 24h. No spam, ever.</div>
+      <div style="margin-top:1rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.07);">
+        <p style="font-size:0.76rem; color:var(--grey); margin-bottom:0.6rem;">Or reach us directly:</p>
+        <div style="display:flex; flex-direction:column; gap:0.4rem;">
+          <a href="tel:+260979223859" style="font-size:0.85rem; color:var(--orange); text-decoration:none; display:inline-flex; align-items:center; gap:7px;"><i class="bi bi-telephone-fill"></i> +260 979 223 859</a>
+          <a href="tel:+260974123013" style="font-size:0.85rem; color:var(--orange); text-decoration:none; display:inline-flex; align-items:center; gap:7px;"><i class="bi bi-telephone-fill"></i> +260 974 123 013</a>
+          <a href="tel:+260760191909" style="font-size:0.85rem; color:var(--orange); text-decoration:none; display:inline-flex; align-items:center; gap:7px;"><i class="bi bi-telephone-fill"></i> +260 760 191 909</a>
+        </div>
+      </div>
+    </div>
+    <div id="modalSuccess" style="display:none; text-align:center; padding:1rem 0;">
+      <div style="font-size:3rem; margin-bottom:1rem;">✅</div>
+      <h3 style="margin-bottom:0.5rem;">You're all set!</h3>
+      <p>A Neos consultant will reach out within 24 hours. Let's take innovation further.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── Drawer ─── */
+  const drawer = document.getElementById('mobileDrawer');
+  const toggle = document.getElementById('navToggle');
+  let drawerOpen = false;
+
+  function openDrawer() {
+    drawerOpen = true;
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.innerHTML = '<i class="bi bi-x"></i>';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    drawerOpen = false;
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = '<i class="bi bi-list"></i>';
+    document.body.style.overflow = '';
+  }
+  toggle.addEventListener('click', () => drawerOpen ? closeDrawer() : openDrawer());
+
+  /* ── Modal ─── */
+  const modal = document.getElementById('consultModal');
+  function openModal() {
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modalFormWrap').style.display = '';
+    document.getElementById('modalSuccess').style.display = 'none';
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeDrawer(); } });
+
+  function submitForm() {
+    const name  = document.getElementById('leadName').value.trim();
+    const email = document.getElementById('leadEmail').value.trim();
+    if (!name)  { document.getElementById('leadName').focus(); return; }
+    if (!email || !email.includes('@')) { document.getElementById('leadEmail').focus(); return; }
+    document.getElementById('modalFormWrap').style.display = 'none';
+    document.getElementById('modalSuccess').style.display = '';
+    ['leadName','leadEmail','leadOrg','leadService'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+    setTimeout(closeModal, 5000);
+  }
+
+  /* ── Hide WhatsApp bubble on mobile (sticky bar handles it) ─── */
+  function checkWaBtn() {
+    const waBtn = document.getElementById('waBtn');
+    if (window.innerWidth <= 600) waBtn.style.display = 'none';
+    else waBtn.style.display = 'flex';
+  }
+  checkWaBtn();
+  window.addEventListener('resize', checkWaBtn);
+
+  /* ── Smooth scroll ─── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior:'smooth', block:'start' }); }
+      closeDrawer();
+    });
+  });
+
+  /* ── Scroll animations ─── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.section .fade-up, .stats-bar .stat-item').forEach(el => observer.observe(el));
+
+  /* ── Stat counter ─── */
+  function animateCounter(el) {
+    const text = el.textContent;
+    const num  = parseFloat(text);
+    if (isNaN(num)) return;
+    const duration = 1400, start = performance.now();
+    const step = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      if (el.querySelector('span')) el.firstChild.textContent = Math.round(eased * num);
+      else el.textContent = Math.round(eased * num) + text.replace(/[\d.]/g, '');
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { const n = e.target.querySelector('.stat-num'); if (n) animateCounter(n); counterObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-item').forEach(el => counterObs.observe(el));
+
+  /* ── Hide sticky CTA when modal is open ─── */
+  const stickyCta = document.getElementById('stickyCta');
+  const origOpen = openModal;
+  window.openModal = function() {
+    origOpen();
+    if (stickyCta) stickyCta.style.opacity = '0';
+  };
+  const origClose = closeModal;
+  window.closeModal = function() {
+    origClose();
+    if (stickyCta) stickyCta.style.opacity = '1';
+  };
+</script>
+</body>
+</html>
